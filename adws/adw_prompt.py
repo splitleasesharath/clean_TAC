@@ -101,7 +101,7 @@ SUMMARY_JSON = "custom_summary_output.json"
 @click.option(
     "--model",
     type=click.Choice(["sonnet", "opus"]),
-    default="sonnet",
+    default=None,
     help="Claude model to use",
 )
 @click.option(
@@ -133,6 +133,11 @@ def main(
     issue_number: str,
 ):
     """Run an adhoc Claude Code prompt from the command line."""
+    # Force UTF-8 encoding for Windows console to handle emoji characters
+    if sys.platform == "win32":
+        import io
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+        sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
     console = Console()
 
     # Generate a unique ID for this execution

@@ -140,6 +140,11 @@ def get_patch_content(
 
 def main():
     """Main entry point."""
+    # Force UTF-8 encoding for Windows console to handle emoji characters
+    if sys.platform == "win32":
+        import io
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+        sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
     # Load environment variables
     load_dotenv()
 
